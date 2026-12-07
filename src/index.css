@@ -17,6 +17,60 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Базовый фон на случай, если граффити-фоны отключены */
+  background:
+    radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.12), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(139, 92, 246, 0.12), transparent 45%),
+    #f1f5f9;
+}
+
+.dark body {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(139, 92, 246, 0.16), transparent 45%),
+    #020617;
+}
+
+/* Плавное появление граффити-фона при смене страницы + лёгкое «дыхание» */
+@keyframes koda-bg-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.koda-bg-image {
+  animation: koda-bg-in 700ms ease-out both;
+}
+
+/* Эффект Ripple при нажатии */
+@keyframes koda-ripple {
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Подсветка нажатия — мягкое свечение (не конфликтует с transform-центрированием) */
+.fx-on button:active,
+.fx-on a:active,
+.fx-on [role='button']:active {
+  filter: brightness(1.08) saturate(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .koda-bg-image {
+    animation: none;
+  }
+  .fx-on button:active,
+  .fx-on a:active,
+  .fx-on [role='button']:active {
+    filter: none;
+  }
 }
 
 /* Плавные переходы при смене темы */

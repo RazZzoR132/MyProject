@@ -12,7 +12,7 @@ export default function AdminPage() {
 
   if (auth.loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-950">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-transparent px-4">
         <div className="flex flex-col items-center gap-3 text-slate-400">
           <Loader2 size={32} className="animate-spin text-indigo-500" />
           <p className="text-sm">Проверка сессии…</p>

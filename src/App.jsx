@@ -1,8 +1,12 @@
 import { HashRouter, Routes, Route, Outlet } from 'react-router-dom'
 import { ThemeProvider } from './context/ThemeContext'
 import { AudioPlayerProvider, useAudioPlayer } from './context/AudioPlayerContext'
+import { CustomizerProvider } from './context/CustomizerContext'
 import Navbar from './components/Navbar'
 import MiniPlayer from './components/MiniPlayer'
+import PageBackground from './components/PageBackground'
+import Customizer from './components/Customizer'
+import ClickEffects from './components/ClickEffects'
 import ArchivePage from './pages/ArchivePage'
 import PhotoPage from './pages/PhotoPage'
 import VideoPage from './pages/VideoPage'
@@ -19,12 +23,12 @@ const CURRENT_YEAR = new Date().getFullYear()
 function Layout() {
   const { hasTrack } = useAudioPlayer()
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
+    <div className="relative flex min-h-screen flex-col bg-transparent">
       <Navbar />
-      <main className={`flex-1 ${hasTrack ? 'pb-24' : ''}`}>
+      <main className={`relative z-10 flex-1 ${hasTrack ? 'pb-24' : ''}`}>
         <Outlet />
       </main>
-      <footer className="mt-auto border-t border-slate-200 bg-white px-4 py-6 text-center text-xs text-slate-400 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-500">
+      <footer className="relative z-10 mt-auto border-t border-slate-200/70 bg-white/70 px-4 py-6 text-center text-xs text-slate-400 backdrop-blur-md dark:border-slate-800/70 dark:bg-slate-950/60 dark:text-slate-500">
         © {CURRENT_YEAR} Медиапортал · Файловый архив
       </footer>
     </div>
@@ -35,22 +39,30 @@ function App() {
   return (
     <ThemeProvider>
       <AudioPlayerProvider>
-        <HashRouter>
-          <Routes>
-            {/* Публичные маршруты с layout */}
-            <Route element={<Layout />}>
-              {/* Корень = каталог «Все файлы / Архивы» */}
-              <Route index element={<ArchivePage />} />
-              <Route path="photos" element={<PhotoPage />} />
-              <Route path="videos" element={<VideoPage />} />
-              <Route path="music" element={<MusicPage />} />
-            </Route>
-            {/* Админка — свой layout (настраивается в Шаге 5) */}
-            <Route path="admin" element={<AdminPage />} />
-          </Routes>
-          {/* Глобальный мини-плеер — поверх всего, живёт над роутером */}
-          <MiniPlayer />
-        </HashRouter>
+        <CustomizerProvider>
+          <HashRouter>
+            {/* Глобальный граффити-фон — за контентом всех страниц */}
+            <PageBackground />
+            {/* Эффекты нажатия (ripple) */}
+            <ClickEffects />
+            <Routes>
+              {/* Публичные маршруты с layout */}
+              <Route element={<Layout />}>
+                {/* Корень = каталог «Все файлы / Архивы» */}
+                <Route index element={<ArchivePage />} />
+                <Route path="photos" element={<PhotoPage />} />
+                <Route path="videos" element={<VideoPage />} />
+                <Route path="music" element={<MusicPage />} />
+              </Route>
+              {/* Админка — свой layout (настраивается в Шаге 5) */}
+              <Route path="admin" element={<AdminPage />} />
+            </Routes>
+            {/* Глобальный мини-плеер — поверх всего, живёт над роутером */}
+            <MiniPlayer />
+            {/* Кнопка-кастомайзер оформления */}
+            <Customizer />
+          </HashRouter>
+        </CustomizerProvider>
       </AudioPlayerProvider>
     </ThemeProvider>
   )
